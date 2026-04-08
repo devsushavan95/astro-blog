@@ -1,0 +1,52 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/sections/Hero.astro";
+import { getPosts } from "../api/posts.js";
+import BlogCard from "../components/BlogCard.astro";
+
+// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
+// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+
+const posts = await getPosts();
+const limitedPosts = posts.slice(0, 5); // Limit to first 5 posts
+---
+
+<Layout title="Home">
+  <Hero />
+
+  <section class="featured-blog text-center">
+    <div class="container">
+      <h2>Featured Blog Posts</h2>
+
+      <ul class="blog-list">
+        {
+          limitedPosts.map((post:any) => {
+            return (
+              <li>
+                <BlogCard title={post.title} id={post.id} body={post.body} />
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .featured-blog {
+    h2 {
+      margin-bottom: 2rem;
+    }
+
+    .blog-list {
+      text-align: left;
+      max-width: 800px;
+      margin: 0 auto;
+
+      li:not(:last-child) {
+        margin-bottom: 1.25rem;
+      }
+    }
+  }
+</style>

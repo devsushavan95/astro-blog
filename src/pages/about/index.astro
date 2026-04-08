@@ -1,0 +1,35 @@
+---
+import Pagetitle from "../../components/Pagetitle.astro";
+import Layout from "../../layouts/Layout.astro";
+import Image from "astro/components/Image.astro";
+---
+
+<Layout title="About Us">
+  <Pagetitle title="About Us" description="Learn more about our company and mission." />
+
+  <section class="more-about">
+    <div class="container text-center">
+      <h2>More About Us</h2>
+      <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Accusamus numquam harum, neque natus nisi debitis explicabo, recusandae quasi possimus pariatur culpa sapiente aperiam dignissimos, atque repellendus vero ea. Iste atque molestiae aspernatur sapiente placeat saepe tenetur magni odio incidunt quos?</p>
+      <Image src="/images/2817.jpg" alt="About Us Image" width={1000} height={800} />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .more-about {
+    h2 {
+      margin-bottom: 1.5rem;
+    }
+
+    p{
+      max-width: 900px;
+      margin: 0 auto;
+      margin-bottom: 2rem;
+    }
+
+    img {
+      margin-top: 2rem;
+    }
+  }
+</style>

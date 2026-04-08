@@ -1,0 +1,64 @@
+---
+const { id, title, body } = Astro.props;
+
+interface Post {
+  id: number;
+  title: string;
+  body: string;
+}
+---
+
+<article class="post-card">
+  <h2>
+    <a href={`/blog/${id}`}>{title}</a>
+  </h2>
+  <p class="post-excerpt">{body.substring(0, 150)}...</p>
+  <a href={`/blog/${id}`} class="read-more">Read More →</a>
+</article>
+
+<style>
+  .post-card {
+    padding: 1.5rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    transition: box-shadow 0.3s ease;
+  }
+
+  .post-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .post-card h2 {
+    margin: 0 0 1rem 0;
+    font-size: 1.5rem;
+  }
+
+  .post-card a {
+    color: #333;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .post-card a:hover {
+    color: var(--primary-color, #0066cc);
+  }
+
+  .post-excerpt {
+    color: #666;
+    margin: 1rem 0;
+    line-height: 1.6;
+  }
+
+  .read-more {
+    display: inline-block;
+    color: var(--primary-color, #0066cc);
+    text-decoration: none;
+    font-weight: 500;
+    margin-top: 1rem;
+    transition: color 0.3s ease;
+  }
+
+  .read-more:hover {
+    color: #0052a3;
+  }
+</style>

@@ -1,0 +1,49 @@
+---
+
+---
+
+<header class="header">
+  <div class="container">
+    <div class="header__inner">
+      <h1>Astro Tutorial</h1>
+      <nav class="header__nav">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/blog">Blog</a></li>
+        <li><a href="/contact-us">Contact Us</a></li>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    background-color: #fff;
+    padding: 1rem 1.25rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header__nav {
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    a {
+      color: #000;
+
+      &:hover {
+        color: var(--primary-color);
+      }
+    }
+  }
+</style>

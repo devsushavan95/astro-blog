@@ -1,0 +1,185 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getPosts } from "../../api/posts.js";
+import BlogCard from "../../components/BlogCard.astro";
+import Pagetitle from "../../components/Pagetitle.astro";
+
+const posts = await getPosts();
+const postsPerPage = 10;
+const currentPage = Math.max(1, parseInt(Astro.url.searchParams.get("page") || "1"));
+
+const totalPages = Math.ceil(posts.length / postsPerPage);
+const startIndex = (currentPage - 1) * postsPerPage;
+const endIndex = startIndex + postsPerPage;
+const paginatedPosts = posts.slice(startIndex, endIndex);
+
+// Calculate page numbers to display (1, 2, 3)
+const pageNumbers = [];
+for (let i = 1; i <= Math.min(3, totalPages); i++) {
+  pageNumbers.push(i);
+}
+
+const hasPrevPage = currentPage > 1;
+const hasNextPage = currentPage < totalPages;
+---
+
+<Layout title="Blog Archive">
+
+  <Pagetitle title="Blog Archive" description="Read our blog posts" />
+
+  <div class="blog-archive">
+    <div class="posts-list">
+      {paginatedPosts.map((post) => <BlogCard title={post.title} id={post.id} body={post.body} />)}
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <a href={hasPrevPage ? `?page=${currentPage - 1}` : "#"} class={`pagination-btn prev ${!hasPrevPage ? "disabled" : ""}`}> ← Prev </a>
+
+      <div class="page-numbers">
+        {
+          pageNumbers.map((pageNum) => (
+            <a href={`?page=${pageNum}`} class={`page-number ${currentPage === pageNum ? "active" : ""}`}>
+              {pageNum}
+            </a>
+          ))
+        }
+      </div>
+
+      <a href={hasNextPage ? `?page=${currentPage + 1}` : "#"} class={`pagination-btn next ${!hasNextPage ? "disabled" : ""}`}> Next → </a>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .blog-archive {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+
+  h1 {
+    margin-bottom: 0.5rem;
+  }
+
+  .post-count {
+    color: #666;
+    margin-bottom: 2rem;
+  }
+
+  .posts-list {
+    display: grid;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .post-card {
+    padding: 1.5rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    transition: box-shadow 0.3s ease;
+  }
+
+  .post-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .post-card h2 {
+    margin: 0 0 1rem 0;
+    font-size: 1.5rem;
+  }
+
+  .post-card a {
+    color: #333;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .post-card a:hover {
+    color: var(--primary-color, #0066cc);
+  }
+
+  .post-excerpt {
+    color: #666;
+    margin: 1rem 0;
+    line-height: 1.6;
+  }
+
+  .read-more {
+    display: inline-block;
+    color: var(--primary-color, #0066cc);
+    text-decoration: none;
+    font-weight: 500;
+    margin-top: 1rem;
+    transition: color 0.3s ease;
+  }
+
+  .read-more:hover {
+    color: #0052a3;
+  }
+
+  /* Pagination Styles */
+  .pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e0e0e0;
+  }
+
+  .pagination-btn {
+    padding: 0.5rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #f9f9f9;
+    color: var(--primary-color, #0066cc);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+
+  .pagination-btn:hover:not(.disabled) {
+    background: var(--primary-color, #0066cc);
+    color: white;
+    border-color: var(--primary-color, #0066cc);
+  }
+
+  .pagination-btn.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    color: #999;
+  }
+
+  .page-numbers {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .page-number {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #f9f9f9;
+    color: #333;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+
+  .page-number:hover {
+    border-color: var(--primary-color, #0066cc);
+    color: var(--primary-color, #0066cc);
+  }
+
+  .page-number.active {
+    background: var(--primary-color, #0066cc);
+    color: white;
+    border-color: var(--primary-color, #0066cc);
+  }
+</style>

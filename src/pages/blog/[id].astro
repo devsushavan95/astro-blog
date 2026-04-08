@@ -1,0 +1,66 @@
+---
+import type { GetStaticPaths } from "astro";
+import Layout from "../../layouts/Layout.astro";
+import { getPosts } from "../../api/posts.js";
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+
+  return posts.map((post: any) => ({
+    params: { id: post.id.toString() },
+    props: { post },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  post: {
+    id: number;
+    title: string;
+    body: string;
+    userId: number;
+  };
+}
+
+const { post } = Astro.props;
+---
+
+<Layout title={post.title}>
+  <article class="blog-article">
+    <header class="blog-header">
+      <h1>{post.title}</h1>
+      <p class="post-meta">Post ID: {post.id}</p>
+    </header>
+
+    <main class="blog-content">
+      <p>{post.body}</p>
+    </main>
+
+    <footer class="blog-footer">
+      <a href="/">← Back to Home</a>
+    </footer>
+  </article>
+</Layout>
+
+<style>
+  .blog-article {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+
+  .post-meta {
+    color: #666;
+    margin-top: 0.5rem;
+  }
+
+  .blog-content {
+    margin-top: 2rem;
+    line-height: 1.6;
+  }
+
+  .blog-footer {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid #ddd;
+  }
+</style>
